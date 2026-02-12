@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/debitos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>DetranGO - Consulta de Débitos</title>
+    <link rel="icon" type="image/svg+xml" href="img/1.svg">
+</head>
+
+<body>
+    <div class="div1">
+        <div class="div-alto">
+            <div class="esquerda">
+                <img src="img/1.svg" alt="icone" class="icone-svg">
+                <p class="texto-alto">
+                    Você está em um site oficial do Governo de Goiás
+                </p>
+            </div>
+
+            <div class="links-direita">
+                <p>Órgãos do Governo</p>
+                <p>Acessibilidade</p>
+                <p>Alto contraste</p>
+                <p>Mapa do site</p>
+            </div>
+        </div>
+
+        <div class="div-baixo">
+            <div class="menu-bolinha">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="linha-vertical"></div>
+            <img src="img/2.svg" alt="icone 2" class="icone-svg2">
+            <input type="text" class="input-busca" placeholder="O que você procura hoje?">
+
+            <div class="busca-mobile">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <div class="linha-vertical2"></div>
+            <div class="notificacao">
+                <i class="fa fa-bell"></i>
+            </div>
+            <div class="notificacao">
+                <i class="fa fa-user"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="div2">
+        <p class="breadcrumb">
+            Home / Serviços / Departamento Estadual de Trânsito /
+            <span>Consulta de Débitos</span>
+        </p>
+    </div>
+
+    <div class="div3">
+        <div class="seta-bolinha" onclick="window.location.href='index.html'">
+            <i class="fa fa-arrow-left"></i>
+        </div>
+        <p class="titulo-secao">Resultado da Consulta</p>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="container-debitos">
+        <!-- Dados do Veículo -->
+        <div class="card-debitos">
+            <h2>Dados do Veículo</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Placa:</strong>
+                    <span id="placa-veiculo">-</span>
+                </div>
+                <div class="info-item">
+                    <strong>UF:</strong>
+                    <span id="uf-veiculo">-</span>
+                </div>
+                <div class="info-item">
+                    <strong>Modelo:</strong>
+                    <span id="modelo-veiculo">-</span>
+                </div>
+                <div class="info-item">
+                    <strong>Ano:</strong>
+                    <span id="ano-veiculo">-</span>
+                </div>
+                <div class="info-item">
+                    <strong>Chassi:</strong>
+                    <span id="chassi-veiculo">-</span>
+                </div>
+                <div class="info-item">
+                    <strong>Combustível:</strong>
+                    <span id="combustivel-veiculo">-</span>
+                </div>
+                <div class="info-item">
+                    <strong>Cor:</strong>
+                    <span id="cor-veiculo">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dados do Proprietário -->
+        <div class="card-debitos" id="card-proprietario">
+            <h2>Dados do Proprietário</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Nome:</strong>
+                    <span id="nome-proprietario">-</span>
+                </div>
+                <div class="info-item">
+                    <strong>CPF:</strong>
+                    <span id="cpf-proprietario">-</span>
+                </div>
+                <div class="info-item full-width">
+                    <strong>Endereço:</strong>
+                    <span id="endereco-proprietario">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Débitos -->
+        <div class="card-debitos">
+            <h2>Débitos Encontrados</h2>
+            <div class="table-container">
+                <table class="tabela-debitos">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selecionar-todos" checked>
+                            </th>
+                            <th>Débito</th>
+                            <th>Vencimento</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-debitos">
+                        <!-- Preenchido via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="total-area">
+                <strong>Total Selecionado:</strong>
+                <span id="total-selecionado">R$ 0,00</span>
+            </div>
+
+            <button class="btn-pagar-pix" id="btn-gerar-pix">
+                <i class="fas fa-qrcode"></i> Pagar via PIX
+            </button>
+        </div>
+
+        <!-- Modal PIX -->
+        <div id="modal-pix" class="modal-pix" style="display: none;">
+            <div class="modal-pix-content">
+                <span class="modal-close" id="fechar-modal">&times;</span>
+
+                <h3>Pagamento via PIX</h3>
+
+                <p class="instrucao-pix">
+                    Aponte a câmera do celular para o QR Code abaixo usando o app da sua instituição de pagamento ou
+                    copie o código PIX.
+                </p>
+
+                <div id="qrcode-container"></div>
+
+                <div class="pix-code-area">
+                    <p><strong>Código PIX (Copia e Cola):</strong></p>
+                    <textarea id="pix-code-text" readonly></textarea>
+                    <button id="btn-copiar-pix" class="btn-copiar">
+                        <i class="fas fa-copy"></i> Copiar Código PIX
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="div5">
+        <div class="div5-conteudo">
+            <div class="logos-esquerda">
+                <img src="img/logo2.svg" alt="Governo GO" class="logo-go">
+                <div class="divisor"></div>
+                <img src="img/expresso2.svg" alt="Expresso" class="logo-expresso">
+            </div>
+
+            <div class="lado-direito">
+                <div class="coluna redes">
+                    <p class="titulo-coluna">Redes sociais</p>
+                    <div class="icones">
+                        <svg width="38" height="38" version="1.1" viewBox="0 0 38 38"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <rect width="38" height="38" rx="19" fill-opacity=".1"></rect>
+                            <path
+                                d="m19 11.217h3.8915c0.9157 0 1.3735 0.2289 1.7169 0.3434 0.4578 0.2289 0.8012 0.3434 1.1446 0.6867 0.3434 0.3434 0.5723 0.6868 0.6867 1.1446 0.1145 0.3434 0.229 0.8012 0.3434 1.7169v3.8916 3.8915c0 0.9157-0.2289 1.3735-0.3434 1.7169-0.2289 0.4578-0.3433 0.8012-0.6867 1.1446-0.3434 0.3433-0.6868 0.5723-1.1446 0.6867-0.3434 0.1145-0.8012 0.2289-1.7169 0.3434h-3.8915-3.8916c-0.9156 0-1.3735-0.2289-1.7169-0.3434-0.4578-0.2289-0.8012-0.3434-1.1445-0.6867-0.3434-0.3434-0.5723-0.6868-0.6868-1.1446-0.1144-0.3434-0.2289-0.8012-0.3434-1.7169v-3.8915-3.8916c0-0.9157 0.229-1.3735 0.3434-1.7169 0.2289-0.4578 0.3434-0.8012 0.6868-1.1446 0.3433-0.3433 0.6867-0.5723 1.1445-0.6867 0.3434-0.1145 0.8013-0.2289 1.7169-0.3434h3.8916zm0-1.7169h-3.8916c-1.0301 0-1.7169 0.229-2.2891 0.4579-0.5723 0.2289-1.1446 0.5723-1.7169 1.1446-0.5723 0.5722-0.8012 1.0301-1.1446 1.7168-0.2289 0.5723-0.3434 1.2591-0.4578 2.2892v3.8916 3.8915c0 1.0301 0.2289 1.7169 0.4578 2.2892s0.5723 1.1446 1.1446 1.7168c0.5723 0.5723 1.0301 0.8012 1.7169 1.1446 0.5722 0.2289 1.259 0.3434 2.2891 0.4578h3.8916 3.8915c1.0302 0 1.7169-0.2289 2.2892-0.4578s1.1446-0.5723 1.7169-1.1446c0.5723-0.5722 0.8012-1.0301 1.1446-1.7168 0.2289-0.5723 0.3433-1.2591 0.4578-2.2892v-3.8915-3.8916c0-1.0301-0.2289-1.7169-0.4578-2.2892-0.229-0.5723-0.5723-1.1446-1.1446-1.7168-0.5723-0.5723-1.0301-0.8012-1.7169-1.1446-0.5723-0.2289-1.259-0.3434-2.2892-0.4579h-3.8915z"
+                                fill="#fff"></path>
+                            <path
+                                d="m19 14.078c-2.747 0-4.9217 2.1747-4.9217 4.9217 0 2.7469 2.1747 4.9216 4.9217 4.9216s4.9217-2.1747 4.9217-4.9216c0-2.747-2.1747-4.9217-4.9217-4.9217zm0 8.1265c-1.7169 0-3.2048-1.3735-3.2048-3.2048 0-1.7169 1.3735-3.2049 3.2048-3.2049 1.7169 0 3.2048 1.3735 3.2048 3.2049 0 1.7168-1.4879 3.2048-3.2048 3.2048z"
+                                fill="#fff"></path>
+                            <path
+                                d="m24.036 15.108c0.6322 0 1.1446-0.5125 1.1446-1.1446s-0.5124-1.1446-1.1446-1.1446c-0.6321 0-1.1446 0.5125-1.1446 1.1446s0.5125 1.1446 1.1446 1.1446z"
+                                fill="#fff"></path>
+                        </svg>
+
+                        <svg width="38" height="38" version="1.1" viewBox="0 0 38 38"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <rect width="38" height="38" rx="19" fill-opacity=".1"></rect>
+                            <path
+                                d="m20.574 19.347h3.536l0.5552-3.614h-4.092v-1.9753c0-1.5013 0.4876-2.8326 1.8835-2.8326h2.243v-3.1539c-0.3941-0.05354-1.2276-0.17075-2.8025-0.17075-3.2887 0-5.2167 1.7473-5.2167 5.7282v2.4043h-3.3808v3.614h3.3808v9.9334c0.6695 0.1013 1.3477 0.1701 2.0438 0.1701 0.6293 0 1.2434-0.0579 1.8497-0.1404z"
+                                fill="#fff"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="coluna apps">
+                    <p class="titulo-coluna">Baixe nosso app</p>
+                    <div class="icones-lojas">
+                        <img src="img/apple.svg" alt="App Store" class="icone-loja">
+                        <img src="img/play.svg" alt="Google Play" class="icone-loja">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="linha-inferior"></div>
+
+        <div class="botoes-rodape">
+            <button class="botao-rodape">Elogio / Simplifique</button>
+            <button class="botao-rodape">Reclamação / Denúncia</button>
+            <button class="botao-rodape">Pedido de Informação Pública / Pessoal</button>
+        </div>
+
+        <div class="linha-inferior"></div>
+        <br>
+        <div class="rodape-final">
+            <img src="img/logo3.svg" alt="Logo Governo de Goiás" class="logo-final">
+            <p>©
+                <script>document.write(new Date().getFullYear())</script> Governo de Goiás - V9.1.12
+            </p>
+        </div>
+    </div>
+
+    <!-- QRCode Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- Script -->
+    <script src="js/debitos.js"></script>
+</body>
+
+</html>

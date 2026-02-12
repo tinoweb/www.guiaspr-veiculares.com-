@@ -1,0 +1,1479 @@
+<!DOCTYPE HTML>
+<html class="p_AFMaximized" dir="ltr" lang="pt-BR">
+
+<!-- Mirrored from detranpr-ipva-consulta.com/?event=86d20f309b668bf40dac5577b547178c&event=86d20f309b668bf40dac5577b547178c&gad_source=1&gad_campaignid=22565782773&gbraid=0AAAAA9ljuY-icsNI-uoRDWGJQ0UQ3-X22&gclid=Cj0KCQjwotDBBhCQARIsAG5pinNkfctP-A4wkyb1cTFIvGGpMYPc7xXt-0DpS1ZQukpPTW-6sR2G1j4aAi4sEALw_wcB by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 May 2025 04:12:41 GMT -->
+<!-- Added by HTTrack -->
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+
+<head>
+  <title>Portal IPVA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="StyleSheet" href="css/app.css" type="text/css">
+  <link rel="StyleSheet" href="css/app2.css" type="text/css">
+  <script>
+    // --- Simulated API (no external requests) ---
+    function simulatedFaturas(renavam) {
+      // Return a Promise that resolves to a structure similar to the original API
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({
+            informacoes: {
+              proprietario: "João da Silva",
+              placa: "ABC-1234",
+              modelocarro: "Fiat Uno",
+              anofabricacao: "2015",
+              tipoespecie: "Passeio",
+              capacidadepassageiros: "5",
+              combustivel: "Flex",
+              carroceria: "Hatch",
+              categoriacarro: "Particular",
+              licenciamentocidade: "Salvador",
+              faixacarro: "A",
+              situacaocarro: "Regular",
+              basedecalculo: "20.000,00",
+              aliquota: "3,5",
+              datahoje: "19/09/2026",
+              valortotalcotaunica: null
+            },
+            renavam: renavam,
+            faturas: [
+              { ano: "2026", vencimento: "20/10/2026", tipo: "1ª Parcela", valoripva: 500, multa: 142.64, juros: 0, valortotal: formatarValor(500 + 142.64) },
+              { ano: "2026", vencimento: "20/11/2026", tipo: "2ª Parcela", valoripva: 500, multa: 142.64, juros: 0, valortotal: formatarValor(500 + 142.64) },
+
+              // Anos anteriores com valores aleatórios
+              { ano: "2016", vencimento: "20/10/2016", tipo: "Única", valoripva: valorAleatorio(300, 1600), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2017", vencimento: "20/10/2017", tipo: "Única", valoripva: valorAleatorio(300, 1700), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2018", vencimento: "20/10/2018", tipo: "Única", valoripva: valorAleatorio(400, 1800), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2019", vencimento: "20/10/2019", tipo: "Única", valoripva: valorAleatorio(600, 1800), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2020", vencimento: "20/10/2020", tipo: "Única", valoripva: valorAleatorio(800, 2200), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2021", vencimento: "20/10/2021", tipo: "Única", valoripva: valorAleatorio(800, 2200), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2022", vencimento: "20/10/2022", tipo: "Única", valoripva: valorAleatorio(900, 2500), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2023", vencimento: "20/10/2023", tipo: "Única", valoripva: valorAleatorio(900, 2500), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2024", vencimento: "20/10/2024", tipo: "Única", valoripva: valorAleatorio(1000, 3000), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() },
+              { ano: "2026", vencimento: "20/10/2026", tipo: "Única", valoripva: valorAleatorio(1000, 3000), multa: 142.64, juros: 0, valortotal: function () { return formatarValor(this.valoripva + this.multa); }() }
+            ],
+            multas: []
+          });
+        }, 800); // small delay to simulate network
+      });
+    }
+
+    function simulatedPix(valorNumber) {
+      // returns object with qrcode src and code string
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({
+            qrcode: "https://via.placeholder.com/150?text=PIX+" + encodeURIComponent(String(valorNumber)),
+            code: "00020126360014BR.GOV.BCB.PIX0114+555199999999520400005303986540" + String(Math.round(valorNumber * 100)) + "5825BRASILIA0586Compra"
+          });
+        }, 300);
+      });
+    }
+
+    function simulatedCopyPix() {
+      return new Promise((resolve) => {
+        setTimeout(() => resolve({ ok: true }), 100);
+      });
+    }
+
+    // --- Replace original behavior: bind button and modal logic without external API ---
+    $(document).ready(function () {
+      // Bind consultar button
+      $('#consultar').off('click').on('click', function (ev) {
+        ev.preventDefault();
+        var renavam = $('#renavam').val();
+        if (!renavam || renavam.trim() === '') {
+          alert('Por favor informe o Renavam.');
+          return;
+        }
+        $('#consultar').html('<i class="fas fa-spinner fa-spin"></i> Processando, aguarde...').prop('disabled', true);
+
+        simulatedFaturas(renavam).then(function (resp) {
+          window.informacoes = resp;
+          // If no faturas, show message and reset
+          if ((!resp.faturas || resp.faturas.length === 0) && (!resp.multas || resp.multas.length === 0)) {
+            alert('Sem débitos para o Renavam informado (simulação).');
+            $('#consultar').html('<i class="fas fa-search" aria-hidden="true"></i> Consultar').prop('disabled', false);
+            $('#renavam').val('');
+            return;
+          }
+
+          // Fill fields (same ids used in original)
+          $('#proprietario-nome').text(resp.informacoes.proprietario || '');
+          $('#renavam-desc').text(resp.renavam || '');
+          $('#placa-desc').text(resp.informacoes.placa || '');
+          $('#modelo-carro').text(resp.informacoes.modelocarro || '');
+          $('#ano-fabricacao').text(resp.informacoes.anofabricacao || '');
+          $('#tipo-especie').text(resp.informacoes.tipoespecie || '');
+          $('#capacidade-passageiros').text(resp.informacoes.capacidadepassageiros || '');
+          $('#combustivel').text(resp.informacoes.combustivel || '');
+          $('#carroceria').text(resp.informacoes.carroceria || '');
+          $('#categoria-carro').text(resp.informacoes.categoriacarro || '');
+          $('#licenciamento-cidade').text(resp.informacoes.licenciamentocidade || '');
+          $('#faixa-carro').text(resp.informacoes.faixacarro || '');
+          $('#situacao-carro').text(resp.informacoes.situacaocarro || '');
+          $('#base-de-calculo').text('R$ ' + (resp.informacoes.basedecalculo || '0,00'));
+          $('#aliquota').text((resp.informacoes.aliquota || '') + '%');
+          $('#data-hoje').text(resp.informacoes.datahoje || '');
+
+          // Fill parcelado table
+          $('#linhas-parcelado').empty();
+          var rows = '';
+          (resp.faturas || []).forEach(function (f) {
+            rows += '<tr role="row" class="x14o">' +
+              '<td class="xia"><span class="x24k">' + f.ano + '</span></td>' +
+              '<td class="xia"><span class="x24k">' + f.vencimento + '</span></td>' +
+              '<td class="xia"><span class="x24k">' + f.tipo + '</span></td>' +
+              '<td class="xia"><span class="x24k">R$ ' + f.valoripva + '</span></td>' +
+              '<td class="xia"><span class="x24k">R$ ' + f.multa + '</span></td>' +
+              '<td class="xia"><span class="x24k">R$ ' + f.juros + '</span></td>' +
+              '<td class="xia"><span class="x24k"><button class="x24w btn-open-pix" data-tipo="' + escape(f.tipo) + '" data-ano="' + escape(f.ano) + '" data-vencimento="' + escape(f.vencimento) + '" data-valor="' + escape(f.valortotal) + '">R$ ' + f.valortotal + '</button></span></td>' +
+              '</tr>';
+          });
+          $('#linhas-parcelado').append(rows);
+
+          // Show passo2 (results) like original
+          $('#passo1').hide();
+          $('#passo2').show();
+          $('#passo3').hide();
+
+          // Restore button
+          $('#consultar').html('<i class="fas fa-search" aria-hidden="true"></i> Consultar').prop('disabled', false);
+        }).catch(function (err) {
+          console.error(err);
+          alert('Erro na simulação.');
+          $('#consultar').html('<i class="fas fa-search" aria-hidden="true"></i> Consultar').prop('disabled', false);
+        });
+      });
+
+      // Delegate click to dynamically created payment buttons
+      $(document).off('click', '.btn-open-pix');
+      $(document).on('click', '.btn-open-pix', function (e) {
+        var tipo = decodeURIComponent($(this).data('tipo'));
+        var ano = decodeURIComponent($(this).data('ano'));
+        var venc = decodeURIComponent($(this).data('vencimento'));
+        var valor = decodeURIComponent($(this).data('valor')); // expecting string like "500,00" or "R$ 500,00"
+        abreModal(tipo, ano, venc, valor);
+      });
+
+      // Copy code button
+      $('#copiacodigo').off('click').on('click', function () {
+        $('#pixCodeCopia').select();
+        try {
+          document.execCommand('copy');
+          $('#copiacodigo').text('Copiado!');
+          simulatedCopyPix();
+          setTimeout(function () { $('#copiacodigo').text('Copiar código (Pix Copia e Cola)'); }, 2000);
+        } catch (e) {
+          console.error('Unable to copy', e);
+        }
+      });
+
+      // Back button in modal
+      $('#voltarPixModal').off('click').on('click', function (e) {
+        e.preventDefault();
+        $('#modalPix').hide();
+        $('#modalFundo').hide();
+        $('#passo1').hide();
+        $('#passo2').show();
+        $('#passo3').hide();
+      });
+
+      // Ensure modal close by clicking backdrop
+      $('#modalFundo').off('click').on('click', function () {
+        $('#modalPix').hide();
+        $('#modalFundo').hide();
+      });
+    });
+
+    // Global abraModal function replacing real API pix call with simulated one
+    window.abreModal = function (nome, exercicio, vencimento, valor) {
+      try {
+        $('#nomeDebitoPix').text(nome);
+        $('#exercicioDebitoPix').text(exercicio);
+        $('#vencimentoDebitoPix').text(vencimento);
+        $('#valorDebitoPix').text(valor);
+
+        // Convert valor string to number (assume format like "500,00" or "R$ 500,00")
+        var s = String(valor).replace('R$', '').replace('.', '').replace(',', '.').replace(/\s/g, '');
+        var n = Number(s) || 0;
+
+        simulatedPix(n).then(function (res) {
+          $('#pixQrCode').attr('src', res.qrcode);
+          $('#pixCodeCopia').val(res.code);
+          $('#pixmodalsecao').show();
+          $('#modalPix').show();
+          $('#modalFundo').show();
+        });
+      } catch (e) {
+        console.error(e);
+        alert('Erro ao abrir modal (simulação).');
+      }
+    };
+
+    // Replace periodic ping with simulated no-op to avoid network calls
+    setInterval(function () {
+      // no-op ping simulation to preserve original behavior without external calls
+    }, 5000);
+  </script>
+
+  <script>
+    // System check placeholder
+    $(document).ready(function () {
+      console.log("Portal Initialized");
+    });
+  </script>
+</head>
+
+<body>
+  <div id="root">
+    <div>
+      <header class="header">
+        <div class="contentheader">
+          <div class="divLogo">
+            <img src="./imgs/logo-gov-goias.png" alt="menu">
+            <div class="header-altura-conteudo"><span class="">Estado do Goiás</span><span class="x26a">Secretaria de
+                Estado da Economia</span></div>
+          </div>
+          <div class="divLogo dvl2">
+            <div class="childre1"><span class="x17w">Ir para o Portal da Fazenda</span></div>
+            <div class="childre2"><span class="xf2">Acessar o sistema</span></div>
+          </div>
+        </div>
+      </header>
+      <div class="login-component" id="passo1">
+        <div class="bodylogin">
+          <div class="div1login">
+            <div class="tituloIPVA"><span class="x23">IPVA - Imposto sobre a Propriedade de Veículos Automotores</span>
+            </div>
+            <div class="divcar"><img src="imgs/assistente-virtual.e63a4c2f4932dbd0c0d0.png" alt="car-assistente-virtual"
+                class="x187"></div>
+          </div>
+          <nav class="nav">
+            <div class="item n1">Sobre o IPVA</div>
+            <div class="item ns">Consultas</div>
+            <div class="item ns">Serviços</div>
+            <div class="item ns">Legislação</div>
+            <div class="item ns">Ajuda</div>
+          </nav>
+          <div class="content-body">
+            <div class="infos-sob-ipva">
+              <h2>Sobre o IPVA</h2>
+              <p>Trata-se de imposto estadual lançado anualmente, que destina 50% para o município de emplacamento do
+                veículo. Sua arrecadação é utilizada para custear os gastos públicos, como educação, saúde, segurança e
+                transporte.</p>
+              <p>Para veículos adquiridos em anos anteriores, a cobrança do imposto se inicia em janeiro e a alíquota é
+                de 3,5% ou 1% do valor do veículo, podendo ser quitado à vista (com bonificação de 6%) ou em até cinco
+                parcelas.</p>
+              <p>Se estiverem vencidos, os débitos do ano corrente devem ser quitados em uma única cota. Os débitos
+                vencidos de anos anteriores podem ser parcelados.</p>
+              <ul>
+                <h3><span class="h3-azul">Como pagar o IPVA:</span></h3>
+                <li class=".custom-list"><span class="text">As guias para pagamento estão disponíveis em "Consultar
+                    Débitos e Guias para pagar o IPVA/GO", acessado com o número do Renavam;</span></li>
+                <li><strong><span class="text">O IPVA pode ser pago por meio de:</span></strong></li>
+                <li><span class="text">GR-BA (Guia de Recolhimento do Estado do Bahia) nos bancos credenciados (Banco do
+                    Brasil, Bradesco, Bancoob, Rendimento, Santander, Itaú e Sicredi) para quaisquer exercícios
+                    pendentes de IPVA;</span></li>
+                <li><span class="text">Apenas com o nº de Renavam do veículo, nas agências ou nos caixas automáticos dos
+                    bancos credenciados (com exceção do Banco do Brasil).</span></li>
+                <li><span class="text">Pagamento via PIX, por meio de QR-CODE em GR-BA disponível no portal
+                    público.</span></li>
+                <li><span class="text">Consulta ao aplicativo Receita Bahia para pagamento via PIX, GR-BA e cartão de
+                    crédito - download do aplicativo (IOS)e(Android)</span></li>
+                <li><span class="text">Por meio de cartão de crédito para o exercício de 2026, em até 12 parcelas, por
+                    meio de empresas terceirizadas (mais informações)</span></li>
+                <li><strong><span class="text">Observações:</span></strong></li>
+                <li><span class="text">As dívidas ativas desvinculadas do veículo (oriundas de aquisições em leilão ou
+                    determinações judiciais) podem ser quitadas com a emissão de guia para pagamento do IPVA;</span>
+                </li>
+                <li><span class="text">Prazo de compensação: até um dia útil após o pagamento.</span></li>
+                <h3><span class="h3-azul">Como parcelar o IPVA:</span></h3>
+                <li><span class="text">Consultar Débitos e Guias para pagar o IPVA/GO com o número do Renavam ou Acessar
+                    o Menu Serviços Parcelamento de IPVA;</span></li>
+                <li><span class="text">É possível parcelar os débitos de IPVA de exercícios anteriores ao atual;</span>
+                </li>
+                <li><span class="text">O parcelamento pode chegar a até 10 parcelas, respeitado o valor mínimo da
+                    parcela de 1 UPF. Caso haja ajuizamento ou protesto de dívidas ativas, será necessário procurar a
+                    PGE para pagamento de custas e honorários;</span></li>
+                <li><span class="text">O pagamento das parcelas deverá ser feito com emissão de cada parcela em seu mês
+                    de referência;</span></li>
+                <li><span class="text">Quem pode parcelar: proprietário, comprador do veículo registrado no Detran/BA ou
+                    arrendatário de veículo.</span></li>
+              </ul>
+            </div>
+            <div class="conatiner-login">
+              <div class="form-login">
+                <!-- CONSULTA PLACA + MODAL COM PIX -->
+                <span class="title-renavam">Consultar Débitos e Guias para pagar o IPVA/GO</span>
+                <div class="container-input-renavam">
+                  <label></label>
+                  <input type="text" placeholder="Digite sua placa aqui..." class="inputs" id="placaMain"
+                    maxlength="7" />
+                </div>
+                <div class="container-button">
+                  <button type="button" class="bnt-consulta" id="consultarMain">
+                    <i class="fas fa-search" aria-hidden="true"></i> Consultar
+                  </button>
+                </div>
+
+                <!-- MODAL -->
+                <div id="myModal"
+                  style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; overflow-y:auto; padding:10px; box-sizing:border-box;">
+                  <div
+                    style="background:#fff; padding:15px; border-radius:12px; width:100%; max-width:380px; max-height:90vh; box-shadow:0 4px 15px rgba(0,0,0,0.2); text-align:center; overflow-y:auto;">
+                    <span id="closeModal"
+                      style="cursor:pointer; float:right; font-size:1.1rem; font-weight:bold;">✖</span>
+                    <div id="result" style="margin-top:10px; font-size:0.9rem;"></div>
+                    <div id="pixCopiar" style="margin-top:10px;"></div>
+                  </div>
+                </div>
+
+                <!-- QRCode Library -->
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+                <script>
+                  const pixKey = '1a06d6c5-ee10-4ff7-a8b8-f0457774f7b4';
+                  const merchant = 'GESTAO DE SERVICOS EXPRESS LTDA';
+                  const merchantCity = 'GOIÁS';
+
+                  const modal = document.getElementById('myModal');
+                  const resultDiv = document.getElementById('result');
+                  const pixCopiarDiv = document.getElementById('pixCopiar');
+
+                  document.getElementById('closeModal').onclick = () => modal.style.display = 'none';
+                  window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; }
+
+                  // -------------------- PIX --------------------
+                  const baseBeforeCountry = "00020126580014BR.GOV.BCB.PIX0136aafc14c1-6f82-4111-912d-237527391644520400005303986";
+                  const countryAndAfter = "5802BR5901N6001C62110507Debitos6304"; // CRC
+
+                  function formatValorInput(v) {
+                    if (!v) return null;
+                    v = String(v).trim().replace(/\s+/g, '').replace(',', '.');
+                    if (!/^\d+(\.\d{1,2})?$/.test(v) && !/^\d+$/.test(v)) return null;
+                    const num = Number(v);
+                    if (!isFinite(num)) return null;
+                    return num.toFixed(2);
+                  }
+
+                  function crc16_ccitt_hex_utf8(str) {
+                    const encoder = new TextEncoder();
+                    const data = encoder.encode(str);
+                    let crc = 0xFFFF;
+                    for (let i = 0; i < data.length; i++) {
+                      crc ^= (data[i] << 8);
+                      for (let j = 0; j < 8; j++) {
+                        if (crc & 0x8000) crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+                        else crc = (crc << 1) & 0xFFFF;
+                      }
+                    }
+                    return crc.toString(16).toUpperCase().padStart(4, '0');
+                  }
+
+                  function montarPayload(valorStr) {
+                    const valorCampo = "54" + String(valorStr.length).padStart(2, '0') + valorStr;
+                    const payloadSemCRC = baseBeforeCountry + valorCampo + countryAndAfter;
+                    const crc = crc16_ccitt_hex_utf8(payloadSemCRC);
+                    return payloadSemCRC + crc;
+                  }
+
+                  async function lerRespostaComoJson(res) {
+                    const txt = await res.text();
+                    // A API responde com duas linhas: 0:[...] e 1:{...}
+                    const lines = txt.trim().split('\n');
+                    let jsonLine = '';
+                    for (const line of lines) {
+                      if (line.startsWith('1:{')) {
+                        // Remove o prefixo "1:" e pega só o JSON
+                        jsonLine = line.slice(2);
+                        break;
+                      }
+                    }
+                    if (!jsonLine) {
+                      throw new Error('Resposta não contém JSON válido');
+                    }
+                    const parsed = JSON.parse(jsonLine);
+                    // Retorna o campo "data" que contém os dados do veículo
+                    if (parsed && typeof parsed === 'object' && parsed.data) {
+                      return parsed.data;
+                    }
+                    throw new Error('Resposta não contém campo "data"');
+                  }
+
+                  // -------------------- CONSULTA --------------------
+                  document.getElementById('consultarMain').onclick = async () => {
+                    const placa = document.getElementById('placaMain').value.trim().toUpperCase();
+                    if (!placa) { alert('Digite a placa'); return; }
+
+                    resultDiv.textContent = 'Consultando...';
+                    pixCopiarDiv.innerHTML = '';
+                    modal.style.display = 'flex';
+
+                    try {
+                      const res = await fetch('proxy_veiculo.php', {
+                        method: 'POST',
+                        mode: 'cors',
+                        credentials: 'omit',
+                        headers: {
+                          'content-type': 'application/json;charset=UTF-8'
+                        },
+                        body: JSON.stringify({ placa })
+                      });
+                      if (!res.ok) { resultDiv.textContent = 'Erro: ' + res.status; return; }
+                      const data = await lerRespostaComoJson(res);
+
+                      // Verifica se a placa foi encontrada
+                      if (data.mensagemRetorno && data.mensagemRetorno.toLowerCase().includes('não encontrado')) {
+                        resultDiv.innerHTML = `<h3 style="color:#d00;">Veículo não encontrado</h3><p>Verifique a placa e tente novamente.</p>`;
+                        return;
+                      }
+
+                      // Valor Fipe
+                      let valorFipe = 0;
+                      if (data.fipe && data.fipe.dados && data.fipe.dados.length > 0) {
+                        let textoValor = data.fipe.dados[0].texto_valor || 'R$ 0,00';
+                        valorFipe = parseFloat(textoValor.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+                      }
+
+                      // Débito padrão (2,5% do valor Fipe)
+                      let multa = (valorFipe * 0.025).toFixed(2);
+
+                      // Dados do veículo
+                      let veiculoHTML = `<h3 style="margin-bottom:5px;">Dados do Veículo</h3>
+      <strong>Placa:</strong> ${(data.placa || (data.extra && data.extra.placa) || "Não disponível")}<br>
+      <strong>UF:</strong> ${(data.uf || (data.extra && (data.extra.uf || data.extra.uf_placa)) || "Não disponível")}<br>
+      <strong>Modelo:</strong> ${(data.MODELO || data.modelo || (data.extra && data.extra.modelo) || "Não disponível")}<br>
+      <strong>Ano:</strong> ${(data.ano || data.anoModelo || (data.extra && (data.extra.ano_fabricacao || data.extra.ano_modelo)) || "Não disponível")}<br>
+      <strong>Chassi:</strong> ${(data.chassi || (data.extra && data.extra.chassi) || "Não disponível")}<br>
+      <strong>Combustível:</strong> ${((data.extra && data.extra.combustivel) || "Não disponível")}<br>
+      <strong>Cor:</strong> ${(data.cor || (data.extra && data.extra.cor) || "Não disponível")}<br>
+    `;
+
+                      // Proprietário
+                      if (data.proprietario) {
+                        veiculoHTML += `<strong>Proprietário:</strong> ${data.proprietario.nome || "Não disponível"}<br>
+        <strong>CPF:</strong> ${data.proprietario.cpf || "Não disponível"}<br>
+        <strong>Endereço:</strong> ${data.proprietario.endereco || "Não disponível"}<br>
+      `;
+                      }
+
+                      // Débitos
+                      let debitosHTML = `<h3 style="margin-top:10px;">Débitos</h3>
+      <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; min-width:300px; font-size:0.85rem;">
+      <tr style="background:#f0f0f0;"><th>Selecionar</th><th>Débito</th><th>Venc</th><th>Valor</th></tr>`;
+
+                      // Débitos da API
+                      if (data.debitos && data.debitos.length > 0) {
+                        data.debitos.forEach((d, index) => {
+                          debitosHTML += `<tr>
+          <td style="text-align:center;">
+            <input type="checkbox" class="debito-checkbox" data-valor="${parseFloat(d.valor).toFixed(2)}" checked>
+          </td>
+          <td>${d.descricao}</td>
+          <td>${d.vencimento}</td>
+          <td>R$ ${parseFloat(d.valor).toFixed(2)}</td>
+        </tr>`;
+                        });
+                      } else {
+                        // Nenhum débito na API → adiciona multa padrão
+                        debitosHTML += `<tr>
+        <td style="text-align:center;">
+          <input type="checkbox" class="debito-checkbox" data-valor="${multa}" checked>
+        </td>
+        <td>IPVA</td>
+        <td>2026</td>
+        <td>R$ ${multa}</td>
+      </tr>`;
+                      }
+
+                      // Linha fixa de Licenciamento
+                      const licenciamento = 120;
+                      debitosHTML += `<tr>
+      <td style="text-align:center;">
+        <input type="checkbox" class="debito-checkbox" data-valor="${licenciamento}" checked>
+      </td>
+      <td>Licenciamento</td>
+      <td>2026</td>
+      <td>R$ ${licenciamento.toFixed(2)}</td>
+    </tr>`;
+
+                      debitosHTML += `</table></div>
+      <strong>Total:</strong> <span id="totalValor">R$ 0.00</span><br>
+      <button id="gerarBtn" style="margin-top:10px; padding:10px 15px; font-size:1rem; border-radius:8px; cursor:pointer; width:100%; max-width:250px;">❖ Pagar via Pix</button>
+    `;
+
+                      resultDiv.innerHTML = veiculoHTML + debitosHTML;
+
+                      // Atualiza total quando checkbox mudar
+                      function atualizarTotal() {
+                        const checkboxes = document.querySelectorAll('.debito-checkbox');
+                        let total = 0;
+                        checkboxes.forEach(cb => { if (cb.checked) total += parseFloat(cb.dataset.valor); });
+                        document.getElementById('totalValor').textContent = "R$ " + total.toFixed(2);
+                      }
+
+                      document.querySelectorAll('.debito-checkbox').forEach(cb => {
+                        cb.addEventListener('change', atualizarTotal);
+                      });
+
+                      atualizarTotal(); // Atualiza ao carregar
+
+                      // Botão gerar PIX
+                      document.getElementById('gerarBtn').onclick = () => {
+                        const checkboxes = document.querySelectorAll('.debito-checkbox');
+                        let totalSelecionado = 0;
+                        checkboxes.forEach(cb => { if (cb.checked) totalSelecionado += parseFloat(cb.dataset.valor); });
+
+                        const valorFormatado = formatValorInput(totalSelecionado);
+                        if (!valorFormatado) { alert('Erro no valor'); return; }
+                        const payloadCopiaCola = montarPayload(valorFormatado);
+
+                        // ================= TEXTO ACIMA DO QR CODE =================
+                        pixCopiarDiv.innerHTML = `
+        <div style="text-align:center; margin-top:10px;">
+          <p style="font-weight:bold; font-size:0.95rem; margin-bottom:8px;">
+            Aponte a câmera do celular para o QR Code/Imagem abaixo usando o app da sua instituição de pagamento ou copie o código PIX.
+          </p>
+        </div>
+        <div id="qrcode" style="display:flex; justify-content:center; margin-top:5px;"></div>
+        <div class="pix-line" style="text-align:center; margin-top:8px;">
+          <span id="pixCode" style="word-break:break-all; background:#eef3fc; padding:8px; border-radius:6px; display:block; font-size:0.9rem;">${payloadCopiaCola}</span>
+          <button id="copyBtn" style="margin-top:5px; padding:5px 10px; border-radius:6px; cursor:pointer;">📋 Copiar PIX</button>
+        </div>
+      `;
+
+                        new QRCode(document.getElementById("qrcode"), {
+                          text: payloadCopiaCola,
+                          width: 200,
+                          height: 200,
+                          correctLevel: QRCode.CorrectLevel.M
+                        });
+
+                        document.getElementById('copyBtn').onclick = () => {
+                          navigator.clipboard.writeText(payloadCopiaCola).then(() => { alert("Código PIX copiado!"); });
+                        };
+                      };
+
+                    } catch (e) {
+                      console.error(e);
+                      resultDiv.textContent = 'Erro na requisição. Verifique console.';
+                    }
+                  };
+                </script>
+
+
+
+
+
+
+
+
+
+
+
+              </div>
+            </div>
+          </div>
+          <div class="content-body-debito" id="cota-unica">
+            <div class="infos-sob-veiculo">
+              <div class="tituloDEBITO"><span class="x24">Prazo de Pagamento IPVA 2026</span></div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>PLACAS COM FINAL</th>
+                    <th>PRAZO DE PAGAMENTO</th>
+                  </tr>
+                </thead>
+                <tbody class="tbody">
+                  <tr>
+                    <td>1 e 2</td>
+                    <td>17/01/2026</td>
+                  </tr>
+                  <tr>
+                    <td>3 e 4</td>
+                    <td>18/01/2026</td>
+                  </tr>
+                  <tr>
+                    <td>5 e 6</td>
+                    <td>19/01/2026</td>
+                  </tr>
+                  <tr>
+                    <td>7 e 8</td>
+                    <td>22/01/2026</td>
+                  </tr>
+                  <tr>
+                    <td>9 e 0</td>
+                    <td>23/01/2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="container-footer"><span class="txtfooter">© Secretaria da Fazenda - Portal SGT versão
+              IP-01.011.49</span></div>
+        </div>
+      </div>
+      <div id="passo2" style="display:none;">
+        <div id="pt1:pt_pgl1" class="x26n xrh" style="visibility: visible; max-height: 1125px; min-height: 1125px;">
+          <div
+            style="display: inline-block; position: absolute; inset: 0px auto auto 0px; width: auto; height: auto; max-width: none; max-height: none;"
+            _afrc="1 1 1 1 start top" class="conteudo-altura padding-main fix-width">
+            <span id="pt1:pgl8" class="x1a">
+              <div id="pt1:r1" class="xui" aria-live="polite">
+                <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation" id="pt1:r1:0:j_idt14"
+                  class="x26x x1a">
+                  <tbody>
+                    <tr>
+                      <td><span id="pt1:r1:0:j_idt15" class="x23r xq"><label>Consultar Débitos do Veículo - IPVA
+                          </label></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <img id="pt1:r1:0:j_idt16" src="imgs/t.gif" alt="" width="10" height="10"
+                  style="vertical-align:middle;">
+                <hr id="pt1:r1:0:j_idt17" class="x1j">
+                <img id="pt1:r1:0:j_idt18" src="imgs/t.gif" alt="" width="10" height="10"
+                  style="vertical-align:middle;">
+                <div id="pt1:r1:0:pgl32" class="x1a">
+                  <div>
+                    <div id="pt1:r1:0:pgl1" class="x27e x1a">
+                      <div>
+                        <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                          id="pt1:r1:0:pgl8" class="x26s x1a">
+                          <tbody>
+                            <tr>
+                              <td><span class="x23x">Dados do Veículo no Detran/BA</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div><img id="pt1:r1:0:s2" src="imgs/t.gif" alt="" width="10" height="10"
+                          style="vertical-align:middle;"></div>
+                      <div>
+                        <div id="pt1:r1:0:pfl1" class="x26v x19">
+                          <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                            style="width: 100%">
+                            <tbody>
+                              <tr>
+                                <td class="x4w" colspan="1" width="50%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl2" class="x26x x1a">
+                                            <div><span class="x253">Proprietário</span></div>
+                                            <div><span class="x24d" id="proprietario-nome">{proprietario-nome}</span>
+                                            </div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl3" class="x26x x1a">
+                                            <div><span class="x24d" id="pt1:r1:0:ot4"></span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div>
+                        <div id="pt1:r1:0:pfl16" class="x26v x19">
+                          <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                            style="width: 100%">
+                            <tbody>
+                              <tr>
+                                <td class="x4w" colspan="1" width="50%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl49" class="x26x x1a">
+                                            <div><span class="x24d" id="pt1:r1:0:ot112"></span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl48" class="x26x x1a"></div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div><img id="pt1:r1:0:s3" src="imgs/t.gif" alt="" width="10" height="10"
+                          style="vertical-align:middle;"></div>
+                      <div>
+                        <div id="pt1:r1:0:pfl2" class="x26v x19">
+                          <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                            style="width: 100%">
+                            <tbody>
+                              <tr>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl4" class="x1a">
+                                            <div><span class="x253">Renavam</span></div>
+                                            <div><span class="x24d" id="renavam-desc">{renavam-desc}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl5" class="x1a">
+                                            <div><span class="x253">Placa</span></div>
+                                            <div><span class="x24d" id="placa-desc">{placa-desc}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl6" class="x1a">
+                                            <div><span class="x253">Marca/Modelo</span></div>
+                                            <div><span class="x24d" id="modelo-carro">{modelo-carro}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl7" class="x1a">
+                                            <div><span class="x253">Ano de Fabricação</span></div>
+                                            <div><span class="x24d" id="ano-fabricacao">{ano-fabricacao}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div><img id="pt1:r1:0:s4" src="imgs/t.gif" alt="" width="10" height="10"
+                          style="vertical-align:middle;"></div>
+                      <div>
+                        <div id="pt1:r1:0:pfl3" class="x26v x19">
+                          <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                            style="width: 100%">
+                            <tbody>
+                              <tr>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl9" class="x1a">
+                                            <div><span class="x253">Tipo/Espécie</span></div>
+                                            <div><span class="x24d" id="tipo-especie">{tipo-especie}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl10" class="x1a">
+                                            <div><span class="x253">Capacidade de Passageiros</span></div>
+                                            <div><span class="x24d"
+                                                id="capacidade-passageiros">{capacidade-passageiros}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl11" class="x1a">
+                                            <div><span class="x253">Combustível</span></div>
+                                            <div><span class="x24d" id="combustivel">{combustivel}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl12" class="x1a">
+                                            <div><span class="x253">Carroceria</span></div>
+                                            <div><span class="x24d" id="carroceria">{carroceria}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div><img id="pt1:r1:0:s5" src="imgs/t.gif" alt="" width="10" height="10"
+                          style="vertical-align:middle;"></div>
+                      <div>
+                        <div id="pt1:r1:0:pfl4" class="x26v x19">
+                          <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                            style="width: 100%">
+                            <tbody>
+                              <tr>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl13" class="x1a">
+                                            <div><span class="x253">Categoria</span></div>
+                                            <div><span class="x24d" id="categoria-carro">{categoria-carro}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl14" class="x1a">
+                                            <div><span class="x253">Licenciamento</span></div>
+                                            <div><span class="x24d"
+                                                id="licenciamento-cidade">{licenciamento-cidade}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1" width="25%">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl15" class="x1a">
+                                            <div><span class="x253">Faixa</span></div>
+                                            <div><span class="x24d" id="faixa-carro">{faixa-carro}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                                <td class="x4w" colspan="1">
+                                  <table cellpadding="0" cellspacing="0" border="0" width="100%" summary=""
+                                    role="presentation">
+                                    <tbody>
+                                      <tr>
+                                        <td class="x51">
+                                          <div id="pt1:r1:0:pgl16" class="x1a">
+                                            <div><span class="x253">Situação</span></div>
+                                            <div><span class="x24d" id="situacao-carro">{situacao-carro}</span></div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div><img id="pt1:r1:0:s6" src="imgs/t.gif" alt="" width="10" height="10"
+                          style="vertical-align:middle;"></div>
+                    </div>
+                  </div>
+                  <div><img id="pt1:r1:0:s9" src="imgs/t.gif" alt="" width="10" height="10"
+                      style="vertical-align:middle;"></div>
+                  <div id="pt1:r1:1:pgl27" class="x27e x1a">
+                    <div>
+                      <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                        id="pt1:r1:1:pgl28" class="x26v x1a">
+                        <tbody>
+                          <tr>
+                            <td><span class="x23x">Discriminação do Débito Pendente</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div>
+                      <hr id="pt1:r1:1:s23" class="x1j" style="margin: 20px;">
+                    </div>
+
+                    <!-- div cota unica -->
+                    <div id="show-cota-unica">
+                      <div id="pt1:r1:0:pgl19" class="x27e x1a">
+                        <div>
+                          <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                            id="pt1:r1:0:pgl20" class="x26w x1a">
+                            <tbody>
+                              <tr>
+                                <td><span class="x23x" id="pt1:r1:0:ot32">IPVA 2026 - Pagamento em Cota Única </span>
+                                </td>
+                                <td>
+                                  <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                                    align="center" id="pt1:r1:0:pgl21" class="x26v x1a" style="padding-bottom: 20px;">
+                                    <tbody>
+                                      <tr>
+                                        <td><img id="pt1:r1:0:s11" src="imgs/t.gif" alt="" width="1" height="42px"
+                                            style="vertical-align:middle;background-color:#E0E0E0;"></td>
+                                        <td>
+                                          <div id="pt1:r1:0:pgl22" class="x26v x1a">
+                                            <div><span class="x24k">Base de Cálculo</span></div>
+                                            <div><span class="x24m" id="base-de-calculo">R$ {base-de-calculo}</span>
+                                            </div>
+                                          </div>
+                                        </td>
+                                        <td><img id="pt1:r1:0:s12" src="imgs/t.gif" alt="" width="1" height="42px"
+                                            style="vertical-align:middle;background-color:#E0E0E0;"></td>
+                                        <td>
+                                          <div id="pt1:r1:0:pgl23" class="x26v x1a">
+                                            <div><span class="x24k">Alíquota</span></div>
+                                            <div>
+                                              <table cellpadding="0" cellspacing="0" border="0" summary=""
+                                                role="presentation" id="pt1:r1:0:pgl26" class="x1a">
+                                                <tbody>
+                                                  <tr>
+                                                    <td><span class="x24m" id="aliquota">{aliquota} %</span></td>
+                                                  </tr>
+                                                </tbody>
+                                              </table>
+                                            </div>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <div>
+                          <div role="grid" tabindex="0" id="pt1:r1:0:tbCu" class="xsz xtc xsz" _afrautohr="25"
+                            _leafcolclientids="['pt1:r1:0:tbCu:cCu','pt1:r1:0:tbCu:cCu1','pt1:r1:0:tbCu:cCu2','pt1:r1:0:tbCu:cCu3','pt1:r1:0:tbCu:c14','pt1:r1:0:tbCu:cCu4','pt1:r1:0:tbCu:cCu5','pt1:r1:0:tbCu:cCu6']"
+                            style="height: 85px;">
+                            <div role="row" id="pt1:r1:0:tbCu::ch"
+                              style="overflow: hidden; position: relative; width: 100%; border-right-width: 0px;"
+                              _afrcolcount="8" class="x14x">
+                              <table role="presentation" class="x14z" id="pt1:r1:0:tbCu::ch::t"
+                                style="position: relative; table-layout: fixed; width: 100%;" cellspacing="0">
+                                <colgroup span="7">
+                                  <col style="width:12.5%;">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                </colgroup>
+                                <tbody>
+                                  <tr>
+                                    <th id="pt1:r1:0:tbCu:cCu" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="0" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Exercício</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCu:cCu1" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="1" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Vencimento</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCu:cCu2" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="2" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">IPVA</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCu:cCu3" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="3" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Multa</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCu:c14" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="4" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Desconto</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCu:cCu4" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="5" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Juros</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCu:cCu5" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="6" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Total a Pagar</span></div>
+                                    </th>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div id="pt1:r1:0:tbCu::db" class="x14p"
+                              style="position: relative; width: 100%; overflow: hidden; height: 42px; z-index: 1;"
+                              _afrcolcount="8">
+                              <table role="presentation" summary="" class="x14q"
+                                style="table-layout: fixed; position: relative; width: 100%;" cellspacing="0"
+                                _totalwidth="1318" _rowcount="1" _startrow="0">
+                                <colgroup span="7">
+                                  <col style="width:12.5%;">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                </colgroup>
+                                <tbody id="linhas-cota-unica" style="overflow:hidden;">
+                                  <tr role="row" _afrrk="0" class="x14o">
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCu:0:cCu" class="xia x270"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k"
+                                          id="ano-cota-unica">{ano-cota-unica}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCu:0:cCu1" class="xia x270"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k"
+                                          id="data-vencimento-cota-unica">{data-vencimento-cota-unica}</span></span>
+                                    </td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCu:0:cCu2" class="xia x270"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k" id="valor-cota-unica">R$
+                                          {valor-cota-unica}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCu:0:cCu3" class="xia x270"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k" id="multa-cota-unica">R$
+                                          {multa-cota-unica}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCu:0:c14" class="xia x270"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k" id="desconto-cota-unica">R$
+                                          {desconto-cota-unica}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCu:0:cCu4" class="xia x270"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k" id="juros-cota-unica">R$
+                                          {juros-cota-unica}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCu:0:cCu5" class="xia x270"><span class="x221"
+                                        style="white-space: nowrap"><button class="x24w" id="valor-total-cota-unica">R$
+                                          {valor-total-cota-unica}</button></span></td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div id="pt1:r1:0:tbCu::_afrHwdwsId" style="height: 0px; width: 1044px;"></div>
+                            <div id="pt1:r1:0:tbCu::sm" class="x15j" style="position:absolute;display:none"></div>
+                            <div id="pt1:r1:0:tbCu::ri" class="x14r"
+                              style="position:absolute;display:none;overflow:hidden"></div>
+                            <div id="pt1:r1:0:tbCu::dataW" style="display:none"></div>
+                            <div tabindex="-1" id="pt1:r1:0:tbCu::scroller"
+                              style="position: absolute; overflow: auto; z-index: 0; width: 1044px; top: 29px; height: 42px; right: 0px;">
+                              <div style="width: 1317px; height: 42px; visibility: hidden;"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <div id="pt1:r1:0:s21" style="margin-top:10px"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- / div cota unica -->
+                    <!-- div parcelado -->
+                    <div>
+                      <div id="pt1:r1:0:pgl24" class="x27e x1a">
+                        <div>
+                          <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                            id="pt1:r1:0:pgl25" class="x26w x1a" style="padding-bottom:20px">
+                            <tbody>
+                              <tr>
+                                <td><span class="x23x" id="pt1:r1:0:ot39">IPVA 2026 - Pagamento Parcelado em
+                                    Cotas</span></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <div>
+                          <div role="grid" tabindex="0" id="pt1:r1:0:tbCa" class="xsz x28e xtc xsz" _afrautohr="25"
+                            _leafcolclientids="['pt1:r1:0:tbCa:cCa','pt1:r1:0:tbCa:cCa1','pt1:r1:0:tbCa:cCa2','pt1:r1:0:tbCa:cCa3','pt1:r1:0:tbCa:cCa4','pt1:r1:0:tbCa:cCa5','pt1:r1:0:tbCa:cCa6','pt1:r1:0:tbCa:cCa7']"
+                            style="height: 100%;">
+                            <div role="row" id="pt1:r1:0:tbCa::ch"
+                              style="overflow: hidden; position: relative; width: 100%; border-right-width: 0px;"
+                              _afrcolcount="8" class="x14x">
+                              <table role="presentation" class="x14z" id="pt1:r1:0:tbCa::ch::t"
+                                style="position: relative; table-layout: fixed; width: 100%;" cellspacing="0">
+                                <colgroup span="7">
+                                  <col style="width:12.5%;">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                </colgroup>
+                                <tbody>
+                                  <tr>
+                                    <th id="pt1:r1:0:tbCa:cCa" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="0" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Exercício</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCa:cCa1" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="1" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Vencimento</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCa:cCa2" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="2" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Cotas</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCa:cCa3" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="3" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">IPVA</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCa:cCa4" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="4" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Multa</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCa:cCa5" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="5" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Juros</span></div>
+                                    </th>
+                                    <th id="pt1:r1:0:tbCa:cCa6" tabindex="-1" role="columnheader" scope="col"
+                                      _d_index="6" _afrleaf="true" _afrroot="true" align="left" class="x150 x24m">
+                                      <div class="x1h1"><span class="af_column_label-text">Total a Pagar</span></div>
+                                    </th>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div id="pt1:r1:0:tbCa::db" class="x14p"
+                              style="position: relative; width: 100%; overflow: hidden; height: 100%; z-index: 1;"
+                              _afrcolcount="8">
+                              <table role="presentation" summary="" class="x14q"
+                                style="table-layout: fixed; position: relative; width: 100%;" cellspacing="0"
+                                _totalwidth="1168" _rowcount="5" _startrow="0">
+                                <colgroup span="7">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                  <col style="width:12.5%">
+                                </colgroup>
+                                <tbody id="linhas-parcelado">
+                                  <tr role="row" _afrrk="0" class="x14o">
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k">{ano-parcela-1}</span></span>
+                                    </td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa1" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span
+                                          class="x24k">{vencimento-parcela-1}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa2" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k">Cota {num-cota-1}</span></span>
+                                    </td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa3" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k">R$ {valor-ipva-1}</span></span>
+                                    </td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa4" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k" id="pt1:r1:0:tbCa:0:otCa4">R$
+                                          {valor-multa-1}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa5" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k" id="pt1:r1:0:tbCa:0:otCa5">R$
+                                          {valor-juros-1}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa6" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><button class="x24w"
+                                          onclick="abreModal('IPVA - Cota {num-cota-1}', 'ano-parcela-1', 'vencimento-parcela-1', 'valor-total-1')">R$
+                                          {valor-total-1}</button></span></td>
+                                  </tr>
+                                  <tr role="row" _afrrk="0" class="x14o">
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k">{ano-parcela-2}</span></span>
+                                    </td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa1" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span
+                                          class="x24k">{vencimento-parcela-2}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa2" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k">Cota {num-cota-2}</span></span>
+                                    </td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa3" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k">R$ {valor-ipva-2}</span></span>
+                                    </td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa4" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k" id="pt1:r1:0:tbCa:0:otCa4">R$
+                                          {valor-multa-2}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa5" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><span class="x24k" id="pt1:r1:0:tbCa:0:otCa5">R$
+                                          {valor-juros-2}</span></span></td>
+                                    <td style="width:12.5%;text-align:left;" align="left" nowrap="" role="gridcell"
+                                      id="pt1:r1:0:tbCa:0:cCa6" class="xia"><span class="x221"
+                                        style="white-space: nowrap"><button class="x24w"
+                                          onclick="abreModal('IPVA - Cota {num-cota-2}', 'ano-parcela-2', 'vencimento-parcela-2', 'valor-total-2')">R$
+                                          {valor-total-2}</button></span></td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <div id="pt1:r1:0:s22" style="margin-top:10px"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- / div parcelado -->
+
+                    <div>
+                      <div id="pt1:r1:1:s26" style="margin-top:10px"></div>
+                    </div>
+                  </div>
+                  <div><img id="pt1:r1:0:s39" src="imgs/t.gif" alt="" width="10" height="10"
+                      style="vertical-align:middle;"></div>
+
+                  <div>
+                    <hr id="pt1:r1:0:s52" class="x1j">
+                  </div>
+                  <div>
+                    <div id="pt1:r1:0:s51" style="margin-top:10px"></div>
+                  </div>
+                  <div><img id="pt1:r1:0:s35" src="imgs/t.gif" alt="" width="10" height="10"
+                      style="vertical-align:middle;"></div>
+                  <div>
+                    <div id="pt1:r1:0:pgl39" class="x274 afstretchwidth x1a">
+                      <div><span class="x24e">Informações ao contribuinte</span></div>
+                      <div>
+                        <div id="pt1:r1:0:s1" style="margin-top:10px"></div>
+                      </div>
+                      <div>
+                        <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                          id="pt1:r1:0:pgl40" class="x1a">
+                          <tbody>
+                            <tr>
+                              <td><span class="x24m">1.</span></td>
+                              <td><img id="pt1:r1:0:s38" src="imgs/t.gif" alt="" width="5" height="0px"
+                                  style="vertical-align:middle;"></td>
+                              <td><span id="pt1:r1:0:pgl52" class="x1a">Os valores apresentados estão calculados para
+                                  pagamento<span class="x24k">&nbsp;até&nbsp;</span><span class="x24k"
+                                    id="data-hoje">{data-hoje}</span>,&nbsp;em Reais (R$).</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <div id="pt1:r1:0:s45" style="margin-top:10px"></div>
+                      </div>
+                      <div>
+                        <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                          id="pt1:r1:0:pgl41" class="x1a">
+                          <tbody>
+                            <tr>
+                              <td><span class="x24m">2.</span></td>
+                              <td><img id="pt1:r1:0:s46" src="imgs/t.gif" alt="" width="5" height="0px"
+                                  style="vertical-align:middle;"></td>
+                              <td> Os débitos acima referem-se, exclusivamente, ao IPVA/PR. Taxas de licenciamento,
+                                seguro obrigatório e demais débitos relativos aos órgãos de trânsito devem ser obtidos
+                                junto ao&nbsp;<a class="af_link_text" target="_blank"
+                                  href="http://www.detran.pr.gov.br/">Detran/BA.</a> </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <div id="pt1:r1:0:s49" style="margin-top:10px"></div>
+                      </div>
+                      <div>
+                        <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                          id="pt1:r1:0:pgl45" class="x1a">
+                          <tbody>
+                            <tr>
+                              <td><span class="x24m">3.</span></td>
+                              <td><img id="pt1:r1:0:s50" src="imgs/t.gif" alt="" width="5" height="0px"
+                                  style="vertical-align:middle;"></td>
+                              <td>Os créditos do Programa Nota BA, caso utilizados, já estão considerados nos valores de
+                                IPVA pendente apresentados acima;</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <div id="pt1:r1:0:s53" style="margin-top:10px"></div>
+                      </div>
+                      <div>
+                        <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                          id="pt1:r1:0:pgl46" class="x1a">
+                          <tbody>
+                            <tr>
+                              <td><span class="x24m">4.</span></td>
+                              <td><img id="pt1:r1:0:s54" src="imgs/t.gif" alt="" width="5" height="0px"
+                                  style="vertical-align:middle;"></td>
+                              <td><span id="pt1:r1:0:pgl51" class="x1a"><span class="x24q">Bancos credenciados: Banco do
+                                    Brasil, Bancoob, Bradesco, Itaú, Rendimento, Santander ou Sicredi.</span><img
+                                    id="pt1:r1:0:s47" src="imgs/t.gif" alt="" width="10" height="0px"
+                                    style="vertical-align:middle;"><a id="pt1:r1:0:l13" class="xgn p_AFTextOnly"
+                                    data-afr-fcs="true" href="http://www.fazenda.pr.gov.br/" target="_blank"
+                                    data-afr-tlen="21" role="link"><span id="pt1:r1:0:l13::text"
+                                      class="x17w">www.fazenda.pr.gov.br</span></a></span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <div id="pt1:r1:0:s14" style="margin-top:10px"></div>
+                      </div>
+                      <div>
+                        <table cellpadding="0" cellspacing="0" border="0" summary="" role="presentation"
+                          id="pt1:r1:0:pgl50" class="x1a">
+                          <tbody>
+                            <tr>
+                              <td><span class="x24m">5.</span></td>
+                              <td><img id="pt1:r1:0:s18" src="imgs/t.gif" alt="" width="5" height="0px"
+                                  style="vertical-align:middle;"></td>
+                              <td>O(s) pagamento(s) será(ão) apropriado(s) automaticamente de forma sucessiva para a
+                                primeira parcela ou cota pendente.</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <div id="pt1:r1:0:s19" style="margin-top:10px"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div id="pt1:r1:0:p2" style="display:none">
+                  <div style="top:auto;right:auto;left:auto;bottom:auto;width:auto;height:auto;position:relative;"
+                    id="pt1:r1:0:p2::content"></div>
+                </div>
+                <div style="display:none"><a id="pt1:r1:0:_afrCommandDelegate" class="xgl"
+                    onclick="this.focus();return false;" data-afr-fcs="true" href="#"></a></div>
+              </div>
+            </span>
+          </div>
+          <div _afrr="y" style="max-height: 100px; width: 0px; height: 1125px;"></div>
+        </div>
+      </div>
+      <div class="modal fade show" id="modalPix" style="display: none;">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="tituloModalGov">Pagamento de Débito - Pix</h5>
+            </div>
+            <div class="modal-body">
+              <p>Aponte a câmera do seu dispositivo para o QR code. O aplicativo irá escanear automaticamente o código.
+              </p>
+              <p>Se preferir, clique no botão "Copiar Código" e use a função "Pix Copia e Cola" no aplicativo do seu
+                banco.</p>
+              <p>Exercício: <span id="exercicioDebitoPix" class="fw-bold" style="font-weight:bold">{-exercicio-}</span>
+              </p>
+              <p>Débito: <span id="nomeDebitoPix" class="fw-bold" style="font-weight:bold">{-debito-}</span></p>
+              <p>Valor: <span id="valorDebitoPix" class="fw-bold" style="font-weight:bold">{-valor-}</span></p>
+              <p>Vencimento: <span id="vencimentoDebitoPix" class="fw-bold"
+                  style="font-weight:bold">{-vencimento-}</span></p>
+              <div id="pixmodalsecao" class="text-center">
+                <div style="align-items: center; display: flex; justify-content: center;">
+                  <img id="pixQrCode" src="#" alt="" style="width: 150px; height: 150px; padding-top:10px;">
+                </div>
+                <div style="align-items: center; display: flex; justify-content: center; padding-top:10px;">
+                  <input id="pixCodeCopia" class="form-"
+                    value="1q8wuf89fj8fj8fssss1q8wuf89fj8fj8fssssssssssssssuq8w9efuq8wfuw8q9fuq8wfu891q8wuf89fj8fj8fssssssssssssssuq8w9efuq8wfuw8q9fuq8wfu89ssssssssssuq8w9efuq8wfuw8q9fuq8wfu89"
+                    autocomplete="off" required="" type="text" style="width: 80%; text-align: center;">
+                </div>
+                <div style="align-items: center; display: flex; justify-content: center; padding-top:10px;">
+                  <button id="copiacodigo" type="button" class="btn btn-primary button-item m-2 bnt-consulta">Copiar
+                    código (Pix Copia e Cola)</button>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <a href="#" id="voltarPixModal" class="btn btn-primary m-2 xf2">
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Fim tab débitos -->
+      <div class="modal-backdrop fade show" id="modalFundo" style="display:none;"></div>
+    </div>
+  </div>
+</body>
+
+<!-- Mirrored from detranpr-ipva-consulta.com/?event=86d20f309b668bf40dac5577b547178c&event=86d20f309b668bf40dac5577b547178c&gad_source=1&gad_campaignid=22565782773&gbraid=0AAAAA9ljuY-icsNI-uoRDWGJQ0UQ3-X22&gclid=Cj0KCQjwotDBBhCQARIsAG5pinNkfctP-A4wkyb1cTFIvGGpMYPc7xXt-0DpS1ZQukpPTW-6sR2G1j4aAi4sEALw_wcB by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 May 2025 04:12:43 GMT -->
+
+</html>
